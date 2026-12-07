@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/article_service.dart';
+import 'page_details_article.dart';
 
 class PageListeArticles extends StatefulWidget {
   const PageListeArticles({super.key});
@@ -25,7 +26,16 @@ class _PageListeArticlesState extends State<PageListeArticles> {
           return Card(
             color: Colors.white,
             margin: const EdgeInsets.all(10),
-            child: ListTile(
+            child: ListTile(onTap: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => PageDetailsArticle(
+        article: article,
+      ),
+    ),
+  );
+},
               title: Text(
                 article.nom,
                 style: const TextStyle(
