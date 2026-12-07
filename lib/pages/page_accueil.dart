@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'page_liste_articles.dart';
 class PageAccueil extends StatelessWidget {
   const PageAccueil({super.key});
 
@@ -42,7 +42,12 @@ class PageAccueil extends StatelessWidget {
                   'Voir les articles',
                   style: TextStyle(color: Colors.blue),
                 ),
-                onTap: () {},
+                onTap: () {  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const PageListeArticles(),
+    ),
+  );},
               ),
             ),
             const SizedBox(height: 15),
