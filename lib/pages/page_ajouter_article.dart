@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/article.dart';
-
+import '../services/article_service.dart';
 class PageAjouterArticle extends StatefulWidget {
   const PageAjouterArticle({super.key});
 
@@ -20,16 +20,8 @@ class _PageAjouterArticleState
   final descriptionController = TextEditingController();
 
   String? categorie;
+  final List<String> categories = ArticleService.categories;
 
-  // Liste des catégories
-  final List<String> categories = [
-    'Informatique',
-    'Électronique',
-    'Accessoires',
-    'Téléphonie',
-    'Gaming',
-    'Autre',
-  ];
 
   // Enregistrer un nouvel article
   void enregistrerArticle() {

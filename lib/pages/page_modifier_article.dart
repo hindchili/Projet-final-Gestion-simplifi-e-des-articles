@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/article.dart';
+import '../services/article_service.dart';
 
 class PageModifierArticle extends StatefulWidget {
   final Article article;
@@ -25,15 +26,7 @@ class _PageModifierArticleState
   late TextEditingController descriptionController;
 
   late String categorie;
-
-  final List<String> categories = [
-    'Informatique',
-    'Électronique',
-    'Accessoires',
-    'Téléphonie',
-    'Gaming',
-    'Autre',
-  ];
+final List<String> categories = ArticleService.categories;
 
   @override
   void initState() {
