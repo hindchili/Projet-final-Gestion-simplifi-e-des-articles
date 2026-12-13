@@ -1,151 +1,120 @@
-# Projet final – Gestion simplifiée des articles
+# Gestion simplifiée des articles
 
-## Informations générales
+## 1. Informations générales
 
-- **Cours :** INF1083 – Développement d’applications
-- **Programme :** Techniques des systèmes informatiques
-- **Professeur :** Youness Boukouchi
-- **Établissement :** Collège Boréal
-- **Technologie utilisée :** Flutter et Dart
+- Étudiante : Hind Chili
+- Cours : INF1083 – Développement d'applications
+- Programme : Techniques des systèmes informatiques
+- Professeur : Youness Boukouchi
+- Établissement : Collège Boréal
+- Technologies : Flutter et Dart
 
-## 1. Introduction
+## 2. Description du projet
 
-Dans le cadre du projet final du cours de développement d’applications, j’ai choisi de développer une application de gestion des articles et du stock avec Flutter.
+Ce projet consiste à développer une application de gestion des articles
+et des stocks avec Flutter et Dart.
 
-Cette application est basée sur le prototype que j’ai réalisé avec Figma lors de l’atelier 3.
+L'application est basée sur le prototype réalisé avec Figma dans le
+cadre de l'atelier 3. Elle permet de gérer facilement les produits,
+les catégories et les quantités disponibles.
 
-Mon objectif est de créer une application simple, pratique et facile à utiliser pour gérer différents articles.
+## 3. Fonctionnalités
 
-## 2. Objectif du projet
-
-L’objectif de cette application est de faciliter la gestion des produits et de leur quantité en stock.
-
-L’utilisateur pourra consulter les articles disponibles, ajouter de nouveaux articles, modifier leurs informations, effectuer une recherche et supprimer les articles qui ne sont plus nécessaires.
-
-## 3. Fonctionnalités prévues
-
-- Consulter la liste des articles.
-- Afficher les détails d’un article.
-- Ajouter un nouvel article.
-- Modifier un article existant.
-- Supprimer un article.
-- Rechercher un article par son nom ou sa catégorie.
+- Ajouter un article.
+- Modifier un article.
+- Supprimer un article avec confirmation.
+- Consulter les détails d'un article.
+- Rechercher et filtrer les articles.
+- Gérer les catégories.
 - Consulter les statistiques du stock.
-- Vérifier les informations saisies dans les formulaires.
+- Identifier les articles en rupture de stock.
+- Valider les informations saisies dans les formulaires.
 
-## 4. Interfaces de l’application
+## 4. Interfaces de l'application
 
-| Interface | Description |
+L'application contient huit interfaces principales.
+
+| Nº | Interface |
 |---|---|
-| Accueil | Présentation de l’application et accès aux fonctionnalités. |
-| Liste des articles | Affichage des articles disponibles. |
-| Détails d’un article | Consultation du prix, de la catégorie, du stock et de la description. |
-| Ajouter un article | Formulaire permettant d’ajouter un produit. |
-| Rechercher un article | Recherche par nom ou catégorie. |
-| Modifier un article | Modification des informations d’un produit. |
-| Statistiques | Consultation des informations générales du stock. |
+| 1 | Accueil |
+| 2 | Liste des articles |
+| 3 | Détails d'un article |
+| 4 | Ajouter un article |
+| 5 | Modifier un article |
+| 6 | Recherche avancée |
+| 7 | Tableau de bord |
+| 8 | Gestion des catégories |
 
 ## 5. Technologies utilisées
 
-- Flutter : développement de l’application.
-- Dart : langage de programmation.
-- Figma : conception du prototype.
-- Visual Studio Code : environnement de développement.
-- Git : gestion des versions.
-- GitHub : publication du projet.
-- Google Chrome : test de l’application Web.
+- Flutter
+- Dart
+- Figma
+- Visual Studio Code
+- Git et GitHub
+- Google Chrome
 
 ## 6. Organisation du projet
 
-Le projet est organisé en plusieurs dossiers afin de séparer les interfaces, les données et les fonctionnalités.
-
 ```text
 lib/
-├── main.dart
 ├── models/
 │   └── article.dart
+├── pages/
+│   ├── page_accueil.dart
+│   ├── page_liste_articles.dart
+│   ├── page_details_article.dart
+│   ├── page_ajouter_article.dart
+│   ├── page_modifier_article.dart
+│   ├── page_recherche.dart
+│   ├── page_statistiques.dart
+│   └── page_categories.dart
 ├── services/
 │   └── article_service.dart
-└── pages/
-    ├── page_accueil.dart
-    ├── page_liste_articles.dart
-    ├── page_details_article.dart
-    ├── page_ajouter_article.dart
-    ├── page_rechercher_article.dart
-    ├── page_modifier_article.dart
-    └── page_statistiques.dart
+├── utils/
+│   └── article_style.dart
+└── main.dart
 ```
-
-Cette structure représente l’organisation prévue du projet final.
 
 ## 7. Gestion des données
 
-Pour gérer les données, j’utilise une liste dynamique contenant des objets de type Article.
+Les données sont gérées dynamiquement à l'aide de listes en mémoire.
+L'application contient initialement 20 articles et 6 catégories.
 
-Chaque article possède les informations suivantes :
+Les modifications sont conservées pendant la session d'utilisation
+et réinitialisées au redémarrage de l'application.
 
-- Nom
-- Catégorie
-- Prix
-- Quantité en stock
-- Description
+## 8. Installation et exécution
 
-Les données sont conservées en mémoire pendant l’exécution de l’application.
+Cloner le projet :
 
-## 8. Notions du cours utilisées
+```bash
+git clone https://github.com/hindchili/Projet-final-Gestion-simplifi-e-des-articles.git
+```
 
-Pour développer cette application, je prévois d’utiliser les notions étudiées pendant le cours :
+Accéder au dossier :
 
-- StatelessWidget
-- StatefulWidget
-- setState()
-- Navigator.push()
-- Navigator.pop()
-- ListView.builder
-- Form
-- TextFormField
-- TextEditingController
-- Validation des formulaires
-- SnackBar
-- AlertDialog
+```bash
+cd Projet-final-Gestion-simplifi-e-des-articles
+```
 
-## 9. Exécution du projet
-
-Pour lancer l’application, il faut ouvrir le projet dans Visual Studio Code et exécuter les commandes suivantes :
+Installer les dépendances :
 
 ```bash
 flutter pub get
+```
+
+Lancer l'application :
+
+```bash
 flutter run -d chrome
 ```
 
-## 10. Gestion des versions
+## 9. Conclusion
 
-J’utilise Git et GitHub pour conserver les différentes versions de mon projet.
+Ce projet m'a permis de mettre en pratique mes connaissances en
+Flutter et Dart, notamment la création des interfaces, la navigation
+entre les pages, la gestion des données et la validation des formulaires.
 
-Chaque nouvelle fonctionnalité importante fera l’objet d’un commit avec un message descriptif.
-
-## 11. Avancement du projet
-
-- [x] Conception du prototype Figma initial.
-- [x] Création du projet Flutter.
-- [x] Organisation des dossiers.
-- [ ] Finalisation du modèle Article et du service.
-- [ ] Développement de la page d’accueil.
-- [ ] Affichage des articles.
-- [ ] Ajout des articles.
-- [ ] Modification des articles.
-- [ ] Suppression des articles.
-- [ ] Recherche des articles.
-- [ ] Statistiques du stock.
-- [ ] Tests et validation finale.
-
-## 12. Conclusion
-
-Ce projet me permettra de mettre en pratique les connaissances acquises pendant le cours de développement d’applications.
-
-Il me permettra également d’améliorer mes compétences en Flutter, en programmation Dart, en gestion des données et en création d’interfaces utilisateur.
-
-Le projet est actuellement en cours de développement.
-# gestion_simplifiee_articles
-
-A new Flutter project.
+Il m'a également permis d'améliorer mes compétences en programmation
+et en gestion des versions avec Git et GitHub.
