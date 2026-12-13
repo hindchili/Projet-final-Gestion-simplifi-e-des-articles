@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'page_liste_articles.dart';
-import 'page_statistiques.dart';
-import 'page_ajouter_article.dart';
 import '../models/article.dart';
 import '../services/article_service.dart';
+import 'page_liste_articles.dart';
+import 'page_ajouter_article.dart';
+import 'page_recherche.dart';
+import 'page_statistiques.dart';
+import 'page_categories.dart';
 
 class PageAccueil extends StatefulWidget {
   const PageAccueil({super.key});
@@ -14,7 +16,7 @@ class PageAccueil extends StatefulWidget {
 
 class _PageAccueilState extends State<PageAccueil> {
 
-  // Navigation vers une page
+  // Navigation entre les pages
   Future<void> ouvrirPage(Widget page) async {
     await Navigator.push(
       context,
@@ -28,8 +30,9 @@ class _PageAccueilState extends State<PageAccueil> {
     }
   }
 
-  // Ajouter directement un article depuis l'accueil
+  // Ajouter un nouvel article
   Future<void> ajouterArticle() async {
+
     final article = await Navigator.push<Article>(
       context,
       MaterialPageRoute<Article>(
@@ -47,11 +50,12 @@ class _PageAccueilState extends State<PageAccueil> {
       const SnackBar(
         content: Text('Article ajouté avec succès'),
         backgroundColor: Colors.green,
+        behavior: SnackBarBehavior.floating,
       ),
     );
   }
 
-  // Carte du menu
+  // Création des cartes du menu
   Widget carteMenu({
     required String titre,
     required String description,
@@ -59,6 +63,7 @@ class _PageAccueilState extends State<PageAccueil> {
     required Color couleur,
     required VoidCallback action,
   }) {
+
     return Card(
       elevation: 2,
       color: Colors.white,
@@ -74,7 +79,10 @@ class _PageAccueilState extends State<PageAccueil> {
 
         leading: CircleAvatar(
           radius: 27,
-          backgroundColor: couleur.withValues(alpha: 0.12),
+
+          backgroundColor: couleur.withValues(
+            alpha: 0.12,
+          ),
 
           child: Icon(
             icone,
@@ -85,6 +93,7 @@ class _PageAccueilState extends State<PageAccueil> {
 
         title: Text(
           titre,
+
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
@@ -94,6 +103,7 @@ class _PageAccueilState extends State<PageAccueil> {
 
         subtitle: Text(
           description,
+
           style: const TextStyle(
             color: Colors.blueGrey,
             fontSize: 13,
@@ -111,24 +121,31 @@ class _PageAccueilState extends State<PageAccueil> {
     );
   }
 
-  // Petites cartes statistiques
+  // Création des petites cartes statistiques
   Widget petiteCarte(
     String titre,
     String valeur,
     IconData icone,
     Color couleur,
   ) {
+
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(12),
 
         decoration: BoxDecoration(
           color: couleur.withValues(alpha: 0.10),
+
           borderRadius: BorderRadius.circular(18),
+
+          border: Border.all(
+            color: couleur.withValues(alpha: 0.20),
+          ),
         ),
 
         child: Column(
           children: [
+
             Icon(
               icone,
               color: couleur,
@@ -139,6 +156,7 @@ class _PageAccueilState extends State<PageAccueil> {
 
             Text(
               valeur,
+
               style: TextStyle(
                 fontSize: 23,
                 fontWeight: FontWeight.bold,
@@ -151,6 +169,7 @@ class _PageAccueilState extends State<PageAccueil> {
             Text(
               titre,
               textAlign: TextAlign.center,
+
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
@@ -165,52 +184,62 @@ class _PageAccueilState extends State<PageAccueil> {
   @override
   Widget build(BuildContext context) {
 
+    // Calcul des statistiques
     final articles = ArticleService.articles;
 
     final totalArticles = articles.length;
 
     final stockFaible = articles.where(
-      (article) => article.stock > 0 && article.stock <= 5,
+      (article) =>
+          article.stock > 0 && article.stock <= 5,
     ).length;
 
     final ruptureStock = articles.where(
       (article) => article.stock == 0,
     ).length;
 
+    final totalAlertes = stockFaible + ruptureStock;
+
     return Scaffold(
+
       backgroundColor: const Color(0xFFF4F6FA),
 
       // Barre supérieure
       appBar: AppBar(
         backgroundColor: const Color(0xFFF4F6FA),
+
         elevation: 0,
         centerTitle: true,
 
         title: const Text(
           'Gestion des articles',
+
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
+            color: Color(0xFF1E293B),
           ),
         ),
 
         actions: [
+
+          // Notifications du stock
           IconButton(
+            tooltip: 'Alertes de stock',
+
             onPressed: () {
               ouvrirPage(const PageStatistiques());
             },
 
             icon: Badge(
-              label: Text(
-                '${stockFaible + ruptureStock}',
-              ),
+              label: Text('$totalAlertes'),
 
-              isLabelVisible:
-                  stockFaible + ruptureStock > 0,
+              isLabelVisible: totalAlertes > 0,
 
               child: const Icon(
                 Icons.notifications_outlined,
                 color: Color(0xFF2563EB),
+                size: 28,
               ),
             ),
           ),
@@ -225,6 +254,7 @@ class _PageAccueilState extends State<PageAccueil> {
           padding: EdgeInsets.zero,
 
           children: [
+
             const DrawerHeader(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -232,6 +262,9 @@ class _PageAccueilState extends State<PageAccueil> {
                     Color(0xFF2563EB),
                     Color(0xFF7C3AED),
                   ],
+
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
               ),
 
@@ -240,6 +273,7 @@ class _PageAccueilState extends State<PageAccueil> {
                     CrossAxisAlignment.start,
 
                 children: [
+
                   Icon(
                     Icons.inventory_2_outlined,
                     color: Colors.white,
@@ -250,6 +284,7 @@ class _PageAccueilState extends State<PageAccueil> {
 
                   Text(
                     'Gestion des articles',
+
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -260,9 +295,10 @@ class _PageAccueilState extends State<PageAccueil> {
               ),
             ),
 
+            // Accueil
             ListTile(
               leading: const Icon(
-                Icons.home,
+                Icons.home_rounded,
                 color: Colors.blue,
               ),
 
@@ -273,9 +309,10 @@ class _PageAccueilState extends State<PageAccueil> {
               },
             ),
 
+            // Liste des articles
             ListTile(
               leading: const Icon(
-                Icons.inventory_2,
+                Icons.inventory_2_outlined,
                 color: Colors.purple,
               ),
 
@@ -287,9 +324,10 @@ class _PageAccueilState extends State<PageAccueil> {
               },
             ),
 
+            // Ajouter un article
             ListTile(
               leading: const Icon(
-                Icons.add_circle,
+                Icons.add_circle_outline,
                 color: Colors.green,
               ),
 
@@ -301,13 +339,44 @@ class _PageAccueilState extends State<PageAccueil> {
               },
             ),
 
+            // Recherche avancée
             ListTile(
               leading: const Icon(
-                Icons.analytics,
+                Icons.manage_search_rounded,
+                color: Colors.pink,
+              ),
+
+              title: const Text('Recherche avancée'),
+
+              onTap: () {
+                Navigator.pop(context);
+                ouvrirPage(const PageRecherche());
+              },
+            ),
+
+            // Gestion des catégories
+            ListTile(
+              leading: const Icon(
+                Icons.category_outlined,
                 color: Colors.orange,
               ),
 
-              title: const Text('Statistiques'),
+              title: const Text('Mes catégories'),
+
+              onTap: () {
+                Navigator.pop(context);
+                ouvrirPage(const PageCategories());
+              },
+            ),
+
+            // Tableau de bord
+            ListTile(
+              leading: const Icon(
+                Icons.analytics_outlined,
+                color: Colors.deepPurple,
+              ),
+
+              title: const Text('Tableau de bord'),
 
               onTap: () {
                 Navigator.pop(context);
@@ -318,7 +387,11 @@ class _PageAccueilState extends State<PageAccueil> {
             const Divider(),
 
             const ListTile(
-              leading: Icon(Icons.info_outline),
+              leading: Icon(
+                Icons.info_outline,
+                color: Colors.blueGrey,
+              ),
+
               title: Text('Version 1.0'),
             ),
           ],
@@ -352,7 +425,16 @@ class _PageAccueilState extends State<PageAccueil> {
                     end: Alignment.bottomRight,
                   ),
 
-                  borderRadius: BorderRadius.circular(25),
+                  borderRadius:
+                      BorderRadius.circular(25),
+
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x252563EB),
+                      blurRadius: 15,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
                 ),
 
                 child: const Column(
@@ -360,6 +442,7 @@ class _PageAccueilState extends State<PageAccueil> {
                       CrossAxisAlignment.start,
 
                   children: [
+
                     Icon(
                       Icons.inventory_2_outlined,
                       size: 55,
@@ -370,6 +453,7 @@ class _PageAccueilState extends State<PageAccueil> {
 
                     Text(
                       'Bienvenue !',
+
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 28,
@@ -381,6 +465,7 @@ class _PageAccueilState extends State<PageAccueil> {
 
                     Text(
                       'Gérez vos articles et votre stock facilement.',
+
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -392,11 +477,14 @@ class _PageAccueilState extends State<PageAccueil> {
 
               const SizedBox(height: 25),
 
+              // Vue d'ensemble
               const Text(
                 "Vue d'ensemble",
+
                 style: TextStyle(
                   fontSize: 21,
                   fontWeight: FontWeight.bold,
+                  color: Color(0xFF1E293B),
                 ),
               ),
 
@@ -440,9 +528,11 @@ class _PageAccueilState extends State<PageAccueil> {
 
               const Text(
                 'Accès rapide',
+
                 style: TextStyle(
                   fontSize: 21,
                   fontWeight: FontWeight.bold,
+                  color: Color(0xFF1E293B),
                 ),
               ),
 
@@ -451,8 +541,12 @@ class _PageAccueilState extends State<PageAccueil> {
               // Liste des articles
               carteMenu(
                 titre: 'Mes articles',
-                description: 'Consulter tous les produits',
+
+                description:
+                    'Consulter et gérer les produits',
+
                 icone: Icons.inventory_2_outlined,
+
                 couleur: const Color(0xFF2563EB),
 
                 action: () {
@@ -463,30 +557,58 @@ class _PageAccueilState extends State<PageAccueil> {
               // Ajouter un article
               carteMenu(
                 titre: 'Ajouter un article',
-                description: 'Enregistrer un nouveau produit',
+
+                description:
+                    'Enregistrer un nouveau produit',
+
                 icone: Icons.add_circle_outline,
+
                 couleur: const Color(0xFF16A34A),
 
                 action: ajouterArticle,
               ),
 
-              // Recherche
+              // Recherche avancée
               carteMenu(
                 titre: 'Rechercher un article',
-                description: 'Rechercher par nom ou catégorie',
-                icone: Icons.search,
+
+                description:
+                    'Recherche avancée et filtres',
+
+                icone: Icons.manage_search_rounded,
+
                 couleur: const Color(0xFFDB2777),
 
                 action: () {
-                  ouvrirPage(const PageListeArticles());
+                  ouvrirPage(const PageRecherche());
+                },
+              ),
+
+              // Gestion des catégories
+              carteMenu(
+                titre: 'Mes catégories',
+
+                description:
+                    'Organiser les catégories des produits',
+
+                icone: Icons.category_rounded,
+
+                couleur: const Color(0xFFF97316),
+
+                action: () {
+                  ouvrirPage(const PageCategories());
                 },
               ),
 
               // Tableau de bord
               carteMenu(
                 titre: 'Tableau de bord',
-                description: 'Consulter les statistiques du stock',
+
+                description:
+                    'Consulter les statistiques du stock',
+
                 icone: Icons.analytics_outlined,
+
                 couleur: const Color(0xFF7C3AED),
 
                 action: () {
@@ -496,9 +618,11 @@ class _PageAccueilState extends State<PageAccueil> {
 
               const SizedBox(height: 20),
 
+              // Pied de page
               const Center(
                 child: Text(
                   'Gestion des articles • Version 1.0',
+
                   style: TextStyle(
                     color: Colors.blueGrey,
                     fontSize: 13,
